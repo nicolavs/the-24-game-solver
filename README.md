@@ -33,4 +33,4 @@ cargo build --release
 
 ## How it works
 
-The solver performs an exhaustive recursive search over all ways to combine the four numbers pairwise using +, −, ×, and ÷. At each step it picks a pair, applies an operation, and recurses on the resulting three numbers. Integer-only arithmetic is enforced: subtraction only when the result is non-negative, division only when the result is exact.
+The solver uses depth-first search with a shrinking list. It starts with a list of four numbers. At each step it picks every possible pair from the list, removes that pair, applies each valid operation (+, −, ×, ÷), and pushes the result back — producing a list one element shorter. It recurses on that smaller list until only one element remains; if it equals 24, a solution is found. Subtraction is only applied when the result is non-negative; division only when the result is exact (no fractions). Because all pairs and all operations are tried before backtracking, the search is exhaustive and returns the first solution found.
