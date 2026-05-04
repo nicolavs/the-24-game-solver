@@ -93,7 +93,7 @@ impl Pair {
     }
 }
 
-fn recursive_solve(v: &Vec<NodeDigit>) -> Result<NodeDigit, String> {
+fn recursive_solve(v: &[NodeDigit]) -> Result<NodeDigit, ()> {
     if v.len() == 1 {
         if v[0].value == TARGET {
             return Ok(v[0].clone());
@@ -111,11 +111,11 @@ fn recursive_solve(v: &Vec<NodeDigit>) -> Result<NodeDigit, String> {
 
                 let mut temp_v: Vec<NodeDigit> = Vec::with_capacity(3);
 
-                for n in 0..length {
+                for (n, item) in v.iter().enumerate().take(length) {
                     if n == i || n == j {
                         continue;
                     } else {
-                        temp_v.push(v[n].clone());
+                        temp_v.push(item.clone());
                     }
                 }
 
@@ -133,7 +133,7 @@ fn recursive_solve(v: &Vec<NodeDigit>) -> Result<NodeDigit, String> {
             i += 1;
         }
     }
-    Err("No solution".to_string())
+    Err(())
 }
 
 fn main() {
