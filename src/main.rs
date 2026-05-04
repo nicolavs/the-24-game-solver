@@ -93,7 +93,7 @@ impl Pair {
     }
 }
 
-fn recursive_solve(v: &[NodeDigit]) -> Result<NodeDigit, ()> {
+fn recursive_solve(v: Vec<NodeDigit>) -> Result<NodeDigit, ()> {
     if v.len() == 1 {
         if v[0].value == TARGET {
             return Ok(v[0].clone());
@@ -123,7 +123,7 @@ fn recursive_solve(v: &[NodeDigit]) -> Result<NodeDigit, ()> {
                 for t in c {
                     let mut new_temp_v = temp_v.clone();
                     new_temp_v.push(t);
-                    match recursive_solve(&new_temp_v) {
+                    match recursive_solve(new_temp_v) {
                         Ok(r) => return Ok(r),
                         Err(_) => continue,
                     }
@@ -140,7 +140,7 @@ fn main() {
     let args = Args::parse();
     let four_digits: Vec<NodeDigit> = vec![args.digit1, args.digit2, args.digit3, args.digit4];
 
-    match recursive_solve(&four_digits) {
+    match recursive_solve(four_digits) {
         Ok(n) => {
             println!("24 found!");
             println!("{}", n.expr);
